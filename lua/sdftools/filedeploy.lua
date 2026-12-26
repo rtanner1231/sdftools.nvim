@@ -14,10 +14,13 @@ local function cleansTSPath(tspath)
 end
 
 --for the given path to the typescript file, return the javascript path
-local resolve_typescript_file = function(tsfile, tspath)
+M.resolve_typescript_file = function(tsfile, tspath)
     tspath = cleansTSPath(tspath)
 
-    local ts_rem = string.gsub(tsfile, tspath, "")
+    local ts_rem, count = string.gsub(tsfile, vim.pesc(tspath), "", 1)
+    if count == 0 then
+        return nil
+    end
 
     local res = File.pathcombine("/SuiteScripts", ts_rem)
 
@@ -28,7 +31,7 @@ local resolve_typescript_file = function(tsfile, tspath)
 end
 
 --remove anything before /SuiteScripts in the path
-local resolve_javascript_file = function(jsfile)
+M.resolve_javascript_file = function(jsfile)
     local ind = string.find(jsfile, "/SuiteScripts")
 
     if ind == nil then
@@ -68,10 +71,10 @@ local get_final_paths = function(relpaths)
 
         if ext == ".js" or ext == ".ts" then
             if ext == ".ts" and Config.options.typescriptPath ~= nil then
-                name = resolve_typescript_file(name, Config.options.typescriptPath)
+                name = M.resolve_typescript_file(name, Config.options.typescriptPath)
                 is_typescript = true
             elseif ext == ".js" then
-                name = resolve_javascript_file(name)
+                name = M.resolve_javascript_file(name)
             else
                 name = nil
             end

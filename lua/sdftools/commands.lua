@@ -19,6 +19,7 @@ M.command_list = {
         callback = sdffunction.deploy_git_unstaged,
     },
     { option_text = "Deploy Staged Changes", value = "GitDeployStaged",   callback = sdffunction.deploy_git_staged },
+    { option_text = "Compare File",          value = "CompareFile",       callback = sdffunction.compare_file },
     { option_text = "Select Account",        value = "SelectAccount",     callback = sdffunction.select_account },
     { option_text = "Import Objects",        value = "ImportObjects",     callback = sdffunction.import_objects },
     { option_text = "Add Dependencies",      value = "AddDependencies",   callback = sdffunction.add_dependencies }

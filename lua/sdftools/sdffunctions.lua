@@ -6,6 +6,7 @@ local Output = require("sdftools/output")
 local Objects = require("sdftools/objects")
 local Config = require("sdftools/config")
 local DirectoryPicker = require("sdftools/directorypicker")
+local Compare = require("sdftools/compare")
 
 local M = {}
 
@@ -138,5 +139,8 @@ M.add_dependencies = function()
     doAddDependencies()
 end
 
+M.compare_file = function()
+    Compare.compare_current_file()
+end
 
 return M
