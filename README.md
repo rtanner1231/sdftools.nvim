@@ -64,6 +64,7 @@ This plugin supports the below commands. All commands are accessible from the op
 - `:SDF DeployCurrentFile` - Uploads the file in the currently opened buffer. (Uses `suitecloud file:upload`)
 - `:SDF GitDeployUnstaged` - Runs the git command `git diff --name-only` to get the unstaged files and uploads them. Untracked files are not uploaded. (Uses `suitecloud file:upload`)
 - `:SDF GitDeployStaged` - Runs the git command `git diff --name-only --staged` to get the staged files and uploads them. (Uses `suitecloud file:upload`)
+- `:SDF CompareFile` - Compares the file opened in the current buffer with the remote file in Netsuite using your current SDF Account Id. It resolves typescript files. If the files are different, opens both in a read only diff view. Press q to close the diff.
 - `:SDF SelectAccount` - Show an options picked to select the Netsuite account to use. Either press the number next to the account or place your cursor over the line with the account and press enter to select. Press q to cancel. (Uses `suitecloud account:setup`)
 - `:SDF ImportObjects` - Show a dialog to pick objects to import into the project. (Uses `suitecloud object:list` and `suitecloud object:import`)
 - `:SDF AddDependencies` - Add dependencies to the project.
