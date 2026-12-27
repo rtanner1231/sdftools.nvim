@@ -29,12 +29,15 @@ local function create_skeleton(temp_dir)
     local dest_project = Path:new(temp_dir):joinpath("project.json")
     Path:new(project_path):copy({ destination = dest_project })
 
-    -- Without suitecloud.config.js, suitecloud treats temp_dir itself as the project root
-    -- and expects manifest.xml and FileCabinet/ directly inside temp_dir
-    local dest_file_cabinet = Path:new(temp_dir, "FileCabinet")
+    -- Use a minimal "src" layout so we don't copy Jest/build hooks from the real project.
+    local config_path = Path:new(temp_dir, "suitecloud.config.js").filename
+    File.writeFile(config_path, "module.exports = {\n  defaultProjectFolder: 'src',\n};\n")
+
+    local dest_src = Path:new(temp_dir, "src")
+    local dest_file_cabinet = Path:new(temp_dir, "src", "FileCabinet")
     dest_file_cabinet:mkdir({ parents = true })
 
-    local manifest_path = Path:new(temp_dir, "manifest.xml").filename
+    local manifest_path = dest_src:joinpath("manifest.xml").filename
     File.writeFile(
         manifest_path,
         table.concat({
@@ -45,7 +48,10 @@ local function create_skeleton(temp_dir)
         }, "\n")
     )
 
-    return temp_dir
+    local deploy_path = dest_src:joinpath("deploy.xml").filename
+    File.writeFile(deploy_path, "<deploy></deploy>\n")
+
+    return dest_src:absolute()
 end
 
 local function is_build_needed(ts_file, js_file)
@@ -128,9 +134,9 @@ local function get_file_paths(temp_dir)
     end
 
     -- 2. Calculate Temp Destination
-    -- Matches the skeleton created in create_skeleton: [temp_dir] / FileCabinet / SuiteScripts / ...
+    -- Matches the skeleton created in create_skeleton: [temp_dir] / src / FileCabinet / SuiteScripts / ...
     local clean_sdf = string.sub(relative_sdf_path, 2) -- remove leading /
-    local temp_file_path = Path:new(temp_dir, "FileCabinet", clean_sdf).filename
+    local temp_file_path = Path:new(temp_dir, "src", "FileCabinet", clean_sdf).filename
 
     return local_comparison_file, relative_sdf_path, temp_file_path, current_file, is_ts
 end
